@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Максиму 10 лет!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --yellow: #FFD600; --orange: #FF7A2F; --pink: #FF4DA6;
+      --purple: #9B5CF6; --blue: #3B9EFF; --teal: #00C9A7;
+      --bg: #FFF8F0; --text: #1A1A2E; --muted: #7B7B9A; --card: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, #FFF1D6 0%, #FFE0F5 50%, #DFF0FF 100%);
+      padding: 56px 24px 40px; text-align: center; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle, #FFD600 2px, transparent 2px),
+        radial-gradient(circle, #FF4DA6 2px, transparent 2px),
+        radial-gradient(circle, #3B9EFF 2px, transparent 2px),
+        radial-gradient(circle, #00C9A7 2px, transparent 2px),
+        radial-gradient(circle, #9B5CF6 2px, transparent 2px);
+      background-size: 80px 80px, 65px 65px, 90px 90px, 70px 70px, 75px 75px;
+      background-position: 10px 10px, 35px 45px, 60px 20px, 20px 65px, 50px 5px;
+      opacity: 0.35; pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block; background: var(--yellow); color: #7A5500;
+      font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 18px;
+    }
+    .hero-photo { position: relative; display: inline-block; margin-bottom: 20px; }
+    .hero-photo img {
+      width: 160px; height: 200px; object-fit: cover; object-position: top center;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      border: 5px solid #fff; box-shadow: 0 8px 32px rgba(0,0,0,0.12); display: block;
+    }
+    .hero-photo .sticker {
+      position: absolute; bottom: -6px; right: -14px;
+      background: var(--orange); color: #fff; font-family: 'Fredoka One', cursive;
+      font-size: 12px; padding: 5px 10px; border-radius: 100px; border: 3px solid #fff;
+      white-space: nowrap;
+    }
+    .hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(2.6rem, 14vw, 4rem); line-height: 1; color: var(--text); }
+    .hero h1 .name {
+      display: block;
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-size: clamp(3.2rem, 18vw, 5.2rem);
+    }
+    .hero-date {
+      display: inline-flex; align-items: center; gap: 8px; background: #fff;
+      border-radius: 100px; padding: 8px 20px; font-size: 1rem; font-weight: 800;
+      color: var(--purple); margin-top: 16px; box-shadow: 0 2px 12px rgba(155,92,246,0.15);
+    }
+
+    /* COUNTDOWN */
+    .countdown-wrap { background: var(--purple); padding: 28px 20px; text-align: center; }
+    .countdown-label-top {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.65); margin-bottom: 14px;
+    }
+    .countdown { display: flex; justify-content: center; gap: 10px; }
+    .cu { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 72px; }
+    .cu-num {
+      font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 9vw, 2.6rem);
+      color: #fff; background: rgba(255,255,255,0.12); border-radius: 12px;
+      width: 100%; text-align: center; padding: 8px 4px; line-height: 1;
+    }
+    .cu-lbl { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px; }
+    .cta-btn {
+      display: inline-block; margin-top: 20px; padding: 14px 36px;
+      font-family: 'Fredoka One', cursive; font-size: 1.15rem; letter-spacing: 1px;
+      color: var(--purple); background: #fff; border-radius: 100px; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cta-btn:active { transform: scale(0.97); }
+
+    /* SECTIONS */
+    section { padding: 40px 20px; }
+    .sec-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 8vw, 2.4rem);
+      line-height: 1.05; color: var(--text); margin-bottom: 24px;
+    }
+
+    /* WHERE & WHEN */
+    .location-section { background: #fff; }
+    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .time-card { background: var(--bg); border-radius: 16px; padding: 16px 12px; text-align: center; border: 1.5px solid rgba(0,0,0,0.05); }
+    .time-card .icon { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+    .time-card .t-time { font-family: 'Fredoka One', cursive; font-size: 1.7rem; color: var(--orange); line-height: 1; }
+    .time-card .t-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+
+    .venue-img-wrap { position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 16px; }
+    .venue-img-wrap img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .venue-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.55));
+      padding: 30px 16px 12px;
+    }
+    .venue-caption p { color: #fff; font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+    .venue-caption span { font-size: 0.8rem; color: rgba(255,255,255,0.85); font-weight: 600; }
+
+    .map-wrap { border-radius: 20px; overflow: hidden; border: 2px solid rgba(0,0,0,0.06); }
+    .map-wrap iframe { width: 100%; height: 210px; display: block; border: none; }
+    .map-link-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 12px; padding: 14px;
+      background: var(--blue); color: #fff; font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 0.9rem; text-decoration: none; border-radius: 100px; letter-spacing: 0.5px;
+    }
+
+    /* PROGRAM */
+    .program-section { background: var(--bg); }
+    .activity-cards { display: flex; flex-direction: column; gap: 12px; }
+    .act-card {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border-radius: 18px; padding: 16px;
+      border: 1.5px solid rgba(0,0,0,0.05); box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .act-icon-wrap {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .c-orange { background: #FFF0E6; }
+    .c-pink   { background: #FFF0F7; }
+    .c-blue   { background: #E8F4FF; }
+    .c-teal   { background: #E0FAF5; }
+    .act-title { font-weight: 800; font-size: 0.95rem; color: var(--text); line-height: 1.2; }
+    .act-desc  { font-size: 0.82rem; color: var(--muted); margin-top: 2px; line-height: 1.4; font-weight: 600; }
+
+    /* INFO */
+    .info-section { background: #fff; }
+    .info-card {
+      background: linear-gradient(135deg, #FFF5E6 0%, #FFF0F8 100%);
+      border: 2px solid rgba(255,122,47,0.18); border-radius: 20px; padding: 24px 20px;
+    }
+    .info-card h3 {
+      font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--orange);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .info-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-emoji { font-size: 1.2rem; margin-top: 1px; flex-shrink: 0; }
+    .info-item p { font-size: 0.88rem; line-height: 1.55; font-weight: 600; color: #444; }
+    .info-item strong { display: block; color: var(--text); font-size: 0.9rem; margin-bottom: 2px; }
+
+    /* FOOTER */
+    footer { background: var(--text); padding: 32px 20px; text-align: center; }
+    footer .f-title { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: #fff; margin-bottom: 4px; }
+    footer .f-sub { font-size: 0.8rem; color: rgba(255,255,255,0.4); font-weight: 600; }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-badge">🎉 Тебя приглашают!</div>
+  <div class="hero-photo">
+    <img src="https://i.imgur.com/EqpIM6q.jpg" alt="Максим" onerror="this.parentElement.style.display='none'"/>
+    <span class="sticker">🎂 Герой дня!</span>
+  </div>
+  <h1>МАКСИМУ <span class="name">10 ЛЕТ!</span></h1>
+  <div class="hero-date">📅 30 июня 2026</div>
+</section>
+
+<div class="countdown-wrap">
+  <p class="countdown-label-top">⏳ До праздника осталось</p>
+  <div class="countdown">
+    <div class="cu"><span class="cu-num" id="cd-d">--</span><span class="cu-lbl">дней</span></div>
+    <div class="cu"><span class="cu-num" id="cd-h">--</span><span class="cu-lbl">часов</span></div>
+    <div class="cu"><span class="cu-num" id="cd-m">--</span><span class="cu-lbl">минут</span></div>
+    <div class="cu"><span class="cu-num" id="cd-s">--</span><span class="cu-lbl">секунд</span></div>
+  </div>
+  <a class="cta-btn" href="https://t.me/Anna_ruchkinova?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21+%D0%9C%D1%8B+%D0%BF%D1%80%D0%B8%D0%B4%D0%B5%D0%BC+%D0%BD%D0%B0+%D0%B4%D0%B5%D0%BD%D1%8C+%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F+%D0%BA+%D0%9C%D0%B0%D0%BA%D1%81%D1%83%21+%F0%9F%8E%89%0A%E2%98%91+%D0%9D%D0%B0%D1%81+%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C+%D1%81%D0%BE+%D0%B4%D0%B2%D0%BE%D1%80%D0%B0+%2F+%D0%9C%D1%8B+%D0%BF%D1%80%D0%B8%D0%B5%D0%B4%D0%B5%D0%BC+%D1%81%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener">🙋 Я буду!</a>
+</div>
+
+<section class="location-section fade-in" id="location">
+  <span class="sec-tag" style="background:#FFF0E6;color:#CC5500;">📍 Локация</span>
+  <h2 class="sec-title">Где и когда?</h2>
+  <div class="time-row">
+    <div class="time-card">
+      <span class="icon">🎈</span>
+      <div class="t-time">15:00</div>
+      <div class="t-label">Сбор гостей</div>
+    </div>
+    <div class="time-card">
+      <span class="icon">🚗</span>
+      <div class="t-time">20:00</div>
+      <div class="t-label">Конец / забор</div>
+    </div>
+  </div>
+  <div class="venue-img-wrap">
+    <img src="https://i.imgur.com/10WCEdP.jpg" alt="Арсенал Парк"/>
+    <div class="venue-caption">
+      <p>Арсенал Парк</p>
+      <span>Которосльная набережная, 47, Ярославль</span>
+    </div>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://yandex.ru/map-widget/v1/?ll=39.873017%2C57.617578&z=16&pt=39.873017%2C57.617578%2Cpm2rdm~&l=map&lang=ru_RU"
+      allowfullscreen=""
+      loading="lazy"
+      title="Арсенал Парк на Яндекс Картах">
+    </iframe>
+  </div>
+  <a class="map-link-btn" href="https://yandex.ru/maps/?pt=39.873017,57.617578&z=16&l=map" target="_blank" rel="noopener">
+    🗺 Открыть в Яндекс Картах
+  </a>
+</section>
+
+<section class="program-section fade-in" id="program">
+  <span class="sec-tag" style="background:#F3EEFF;color:#6B2FD4;">✨ Программа</span>
+  <h2 class="sec-title">Что нас ждёт?</h2>
+  <div class="activity-cards">
+    <div class="act-card fade-in">
+      <div class="act-icon-wrap c-orange">💥</div>
+      <div>
+        <p class="act-title">Тематическая шоу-программа</p>
+        <p class="act-desc">«Безумный Макс» — драйв, приключения и настоящее веселье!</p>
+      </div>
+    </div>
+    <div class="act-card fade-in">
+      <div class="act-icon-wrap c-pink">📦</div>
+      <div>
+        <p class="act-title">Ящик Пандоры</p>
+        <p class="act-desc">Испытание для смелых — угадай животное на ощупь!</p>
+      </div>
+    </div>
+    <div class="act-card fade-in">
+      <div class="act-icon-wrap c-blue">⚗️</div>
+      <div>
+        <p class="act-title">Нитро-бар</p>
+        <p class="act-desc">Освежающие напитки и вкусняшки для всех гостей!</p>
+      </div>
+    </div>
+    <div class="act-card fade-in">
+      <div class="act-icon-wrap c-teal">🫧</div>
+      <div>
+        <p class="act-title">Пенная дискотека</p>
+        <p class="act-desc">Эпичный финал — музыка, пена, тотальное безумие!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section fade-in" id="info">
+  <span class="sec-tag" style="background:#FFF0E6;color:#CC5500;">⚠️ Важно</span>
+  <h2 class="sec-title">Организационное</h2>
+  <div class="info-card">
+    <h3>📋 Прочитай перед приездом</h3>
+    <div class="info-item">
+      <span class="info-emoji">🚙</span>
+      <p><strong>Едете самостоятельно</strong>Встречаемся прямо в Арсенал Парке — Которосльная набережная, 47.</p>
+    </div>
+    <div class="info-item">
+      <span class="info-emoji">🏘️</span>
+      <p><strong>Для соседей</strong>Родители заберут детей во дворе, отвезут на праздник и вернут обратно.</p>
+    </div>
+    <div class="info-item">
+      <span class="info-emoji">⏰</span>
+      <p><strong>Конец праздника — 20:00</strong>Пожалуйста, приезжайте вовремя за детьми!</p>
+    </div>
+    <div class="info-item">
+      <span class="info-emoji">👕</span>
+      <p><strong>Возьмите сменную одежду</strong>Пенная дискотека промочит насквозь 💦</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="f-title">🎂 Максим · 30 июня 2026</p>
+  <p class="f-sub">Арсенал Парк · Ярославль · 15:00 — 20:00</p>
+</footer>
+
+<script>
+  function updateCountdown() {
+    var target = new Date('2026-06-30T15:00:00+03:00').getTime();
+    var diff = target - Date.now();
+    if (diff <= 0) { ['cd-d','cd-h','cd-m','cd-s'].forEach(function(id){ document.getElementById(id).textContent='0'; }); return; }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor((diff%86400000)/3600000);
+    var m = Math.floor((diff%3600000)/60000);
+    var s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h;
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>
